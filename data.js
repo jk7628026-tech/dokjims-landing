@@ -391,6 +391,22 @@ const DOKJIMS_DEFAULTS = {
       }
     ]
   },
+  "news": [
+    {
+      "date": "2026-12-12",
+      "title": "충돌01 공개 스파링에 다녀왔습니다",
+      "summary": "독짐스 회원 6명이 총 11경기에 나섰습니다.",
+      "photo": "assets/news/2026-12-12-sparring-team.jpg",
+      "photoAlt": "충돌01 공개 스파링에 참가한 독짐스 단체사진"
+    },
+    {
+      "date": "2026-11-14",
+      "title": "링챔피언십 퓨처리그 시합 후기",
+      "summary": "독짐스가 링챔피언십 퓨처리그에서 첫 승을 거뒀습니다.",
+      "photo": "assets/news/2026-11-14-future-league-team.jpg",
+      "photoAlt": "링챔피언십 퓨처리그 경기 뒤 케이지 안에서 찍은 독짐스 단체사진"
+    }
+  ],
   "reviews": {
     "title": "회원 후기",
     "sub": "네이버 리뷰에 남겨주신 후기를 옮겨 적었습니다",

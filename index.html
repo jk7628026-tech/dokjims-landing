@@ -155,6 +155,57 @@
     .hero-bg .hb,.hero .hs,.hero .hs.on{transition:none;}
   }
 
+  #january-classes{
+    scroll-margin-top:64px;
+    border-top:1px solid var(--line);
+    padding-block:clamp(32px,6vw,64px);
+  }
+  .class-news-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    margin-top:24px;
+  }
+  .class-news-card{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+    border:1px solid var(--line);
+    border-top:2px solid var(--accent);
+    border-radius:var(--radius);
+    background:linear-gradient(155deg,#18251e,var(--card) 64%);
+    padding:clamp(20px,3vw,32px);
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .class-news-card h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;}
+  .class-news-time{color:var(--accent-dim);font-weight:700;}
+  .class-news-summary{color:var(--text-dim);flex:1;}
+  .class-news-card .btn{margin-top:8px;padding:10px 16px;font-size:14px;}
+  .class-news-card .btn:focus-visible{outline:2px solid var(--accent-dim);outline-offset:3px;}
+  @media (max-width:640px){
+    .class-news-grid{grid-template-columns:1fr;}
+  }
+
+  #gym-news{scroll-margin-top:64px;}
+  .gym-news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px auto 0;}
+  .gym-news-card{
+    overflow:hidden;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+  }
+  .gym-news-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 58%;}
+  .gym-news-copy{padding:clamp(12px,2.5vw,24px);word-break:keep-all;overflow-wrap:anywhere;}
+  .gym-news-copy time{color:var(--accent-dim);font-size:14px;font-weight:700;}
+  .gym-news-copy h3{margin:4px 0;font-size:clamp(17px,2.5vw,23px);}
+  .gym-news-copy p{color:var(--text-dim);}
+  @media (max-width:640px){
+    .gym-news-list{grid-template-columns:1fr;}
+    .gym-news-card:has(img){display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;}
+  }
+
   /* 공감 섹션 */
   .empathy{background:var(--bg-alt);}
   .empathy .grid{
@@ -354,14 +405,17 @@
     display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;align-items:center;
   }
   .location .map-ph{
-    aspect-ratio:4/3;border-radius:var(--radius);
+    position:relative;aspect-ratio:4/3;min-width:0;border-radius:var(--radius);
     background:linear-gradient(160deg,#26262b,#1a1a1d);
     border:1px solid var(--line);
     display:flex;align-items:center;justify-content:center;
     color:var(--text-dim);font-size:14px;
     overflow:hidden;
   }
-  .location .map-ph.has-map{display:block;padding:0;}
+  .location .map-canvas{position:absolute;inset:0;}
+  .location .map-status{margin:16px;text-align:center;}
+  .location .map-link{margin-top:16px;}
+  #directions{scroll-margin-top:64px;}
   .location ul{list-style:none;}
   .location li{
     display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;
@@ -446,9 +500,30 @@
     <div class="cta-row">
       <a class="btn" href="#apply">1일 체험 신청하기</a>
       <a class="btn ghost" href="#programs">프로그램 둘러보기</a>
+      <a class="btn ghost" href="#january-classes">1월 신규 수업 보기</a>
     </div>
     <div class="trust-row" id="trustRow"></div>
     <div class="hero-dots" id="heroDots" role="tablist" aria-label="배너 슬라이드"></div>
+  </div>
+</section>
+
+<section id="january-classes" aria-labelledby="january-classes-title">
+  <div class="wrap">
+    <h2 class="section-title" id="january-classes-title">2027년 1월 신규 수업</h2>
+    <div class="class-news-grid">
+      <article class="class-news-card">
+        <h3>도복 주짓수 신설</h3>
+        <p class="class-news-time">월~금 저녁 8시</p>
+        <p class="class-news-summary">도복 주짓수가 처음인 분도 짝과 함께 도복 깃과 소매를 잡는 법부터 배웁니다.</p>
+        <a class="btn ghost" href="https://m.place.naver.com/place/2098851532/feed?feedType=feed&amp;feedId=23431638&amp;scrollTo=feed" aria-label="도복 주짓수 네이버 플레이스 공지 보기">네이버 플레이스 공지 보기 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="class-news-card">
+        <h3>지환쌤 소그룹 웨이트</h3>
+        <p class="class-news-time">화·금 저녁 9시 · 한 반 3~5명</p>
+        <p class="class-news-summary">지환쌤과 함께 스쿼트·벤치프레스·데드리프트를 기본 자세부터 배웁니다.</p>
+        <a class="btn ghost" href="https://m.place.naver.com/place/2098851532/feed?feedType=feed&amp;feedId=23383721&amp;scrollTo=feed" aria-label="그룹 웨이트 네이버 플레이스 공지 보기">네이버 플레이스 공지 보기 <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -525,6 +600,13 @@
   <div class="lb-cap" id="lbCap"></div>
 </div>
 
+<section class="alt" id="gym-news" aria-labelledby="gym-news-title" hidden>
+  <div class="wrap">
+    <h2 class="section-title" id="gym-news-title">독짐스 소식</h2>
+    <div class="gym-news-list" id="gym-news-list"></div>
+  </div>
+</section>
+
 <section class="alt">
   <div class="offer">
     <h2 id="offerTitle"></h2>
@@ -544,12 +626,18 @@
   </div>
 </section>
 
-<section class="location alt">
+<section class="location alt" id="directions" aria-labelledby="directions-title">
   <div class="wrap">
-    <h2 class="section-title">오시는 길</h2>
+    <h2 class="section-title" id="directions-title">오시는 길</h2>
     <div class="grid">
-      <div class="map-ph" id="mapBox">지도 영역 (실제 주소 연동 필요)</div>
-      <ul id="locationList"></ul>
+      <div class="map-ph">
+        <p class="map-status" id="mapStatus" role="status">지도를 불러오는 중입니다.</p>
+        <div class="map-canvas" id="naverMapCanvas" aria-label="독짐스 위치 지도" hidden></div>
+      </div>
+      <div>
+        <ul id="locationList"></ul>
+        <a class="btn ghost map-link" href="https://map.naver.com/p/entry/place/2098851532">네이버 지도에서 길찾기</a>
+      </div>
     </div>
   </div>
 </section>
@@ -581,7 +669,7 @@
 
 <div class="sticky-cta" id="stickyCta"></div>
 
-<script src="data.js"></script>
+<script src="data.js?v=20261220-3"></script>
 <script>
   function esc(s){
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -653,6 +741,37 @@
       sx = null; start();
     });
     document.addEventListener("visibilitychange", function(){ if (document.hidden) stop(); else start(); });
+  }
+
+  function renderNews(posts){
+    if (!Array.isArray(posts) || !posts.length) return;
+    var list = document.getElementById("gym-news-list");
+    var dateFormat = new Intl.DateTimeFormat("ko-KR", {dateStyle:"long", timeZone:"UTC"});
+    posts.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).forEach(function(post){
+      var card = document.createElement("article");
+      var copy = document.createElement("div");
+      var date = document.createElement("time");
+      var title = document.createElement("h3");
+      var summary = document.createElement("p");
+
+      card.className = "gym-news-card";
+      if (post.photo) {
+        var image = document.createElement("img");
+        image.src = post.photo;
+        image.alt = post.photoAlt;
+        image.loading = "lazy";
+        card.append(image);
+      }
+      copy.className = "gym-news-copy";
+      date.dateTime = post.date;
+      date.textContent = dateFormat.format(new Date(post.date));
+      title.textContent = post.title;
+      summary.textContent = post.summary;
+      copy.append(date,title,summary);
+      card.append(copy);
+      list.append(card);
+    });
+    document.getElementById("gym-news").hidden = false;
   }
 
   function renderReviews(r){
@@ -728,37 +847,44 @@
   }
 
   function initNaverMap(c){
-    var box = document.getElementById("mapBox");
+    var canvas = document.getElementById("naverMapCanvas");
+    var status = document.getElementById("mapStatus");
     var clientId = c.contact.mapClientId;
     var lat = parseFloat(c.contact.mapLat);
     var lng = parseFloat(c.contact.mapLng);
-    if (!clientId || isNaN(lat) || isNaN(lng)) return; // 키/좌표 없으면 기존 안내 문구 유지
-
-    box.textContent = "";
-    box.classList.add("has-map");
-    var canvas = document.createElement("div");
-    canvas.id = "naverMapCanvas";
-    canvas.style.width = "100%";
-    canvas.style.height = "100%";
-    box.appendChild(canvas);
-
+    var failed = false;
+    function showMapFallback(){
+      failed = true;
+      canvas.hidden = true;
+      status.hidden = false;
+      status.textContent = "아래 링크에서 독짐스 위치와 길찾기를 확인하실 수 있습니다.";
+    }
+    if (!clientId || !Number.isFinite(lat) || !Number.isFinite(lng)) {
+      showMapFallback();
+      return;
+    }
+    window.navermap_authFailure = showMapFallback;
     var script = document.createElement("script");
     script.src = "https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=" + encodeURIComponent(clientId);
     script.onload = function(){
+      if (failed) return;
       try{
         var center = new naver.maps.LatLng(lat, lng);
-        var map = new naver.maps.Map("naverMapCanvas", { center: center, zoom: 16 });
-        new naver.maps.Marker({ position: center, map: map });
+        canvas.hidden = false;
+        var map = new naver.maps.Map(canvas, {
+          center: center,
+          zoom: 16,
+          zoomControl: true,
+          scrollWheel: false
+        });
+        new naver.maps.Marker({ position: center, map: map, title: "독짐스 MMA & FITNESS" });
+        if (!failed) status.hidden = true;
       }catch(err){
-        box.classList.remove("has-map");
-        box.textContent = "지도를 불러오지 못했습니다. (API 키·등록 도메인을 확인해 주십시오)";
+        showMapFallback();
         console.error(err);
       }
     };
-    script.onerror = function(){
-      box.classList.remove("has-map");
-      box.textContent = "지도를 불러오지 못했습니다. (API 키·등록 도메인을 확인해 주십시오)";
-    };
+    script.onerror = showMapFallback;
     document.body.appendChild(script);
   }
 
@@ -838,6 +964,7 @@
 
     renderTimetable(c.timetable);
     renderGallery(c.gallery);
+    renderNews(DOKJIMS_DEFAULTS.news);
     renderReviews(c.reviews);
 
     initNaverMap(c);
