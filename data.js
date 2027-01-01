@@ -302,7 +302,7 @@ const DOKJIMS_DEFAULTS = {
         ]
       },
       {
-        "time": "13:00-17:50",
+        "time": "13:00-18:50",
         "span": "개인 PT · 오픈매트",
         "cells": [
           "",
@@ -351,8 +351,8 @@ const DOKJIMS_DEFAULTS = {
         "cells": [
           "MMA",
           "킥복싱",
+          "MMA 그래플링",
           "MMA",
-          "킥복싱",
           ""
         ]
       }
