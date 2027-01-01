@@ -182,6 +182,7 @@
   .class-news-card h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;}
   .class-news-time{color:var(--accent-dim);font-weight:700;}
   .class-news-summary{color:var(--text-dim);flex:1;}
+  .class-news-actions{display:flex;flex-wrap:wrap;gap:0 8px;}
   .class-news-card .btn{margin-top:8px;padding:10px 16px;font-size:14px;}
   .class-news-card .btn:focus-visible{outline:2px solid var(--accent-dim);outline-offset:3px;}
   @media (max-width:640px){
@@ -282,6 +283,7 @@
   .prog-grid p{font-size:12.5px;color:var(--text-dim);}
 
   /* 시간표 */
+  #timetable{scroll-margin-top:64px;}
   .tt-scroll{margin-top:32px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);}
   .tt{width:100%;min-width:320px;border-collapse:collapse;table-layout:fixed;}
   .tt th,.tt td{border:1px solid var(--line);padding:10px 4px;text-align:center;font-size:13px;line-height:1.4;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere;}
@@ -448,6 +450,16 @@
   .apply-cta-icon{font-size:34px;margin-bottom:14px;}
   .apply-cta h3{font-size:19px;margin-bottom:10px;}
   .apply-cta p{color:var(--text-dim);font-size:14.5px;margin-bottom:22px;}
+  .first-visit{margin:0 0 22px;text-align:left;}
+  .first-visit div{
+    display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:8px;
+    padding:11px 0;border-top:1px solid var(--line);
+    font-size:14px;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .first-visit div:last-child{border-bottom:1px solid var(--line);}
+  .first-visit dt{color:var(--accent-dim);font-weight:700;}
+  .first-visit dd{color:var(--text-dim);}
+  .first-visit a{display:inline-block;color:var(--accent-dim);text-decoration:underline;text-underline-offset:3px;}
   .apply-note{
     text-align:center;font-size:12.5px;color:var(--text-dim);margin-top:12px;
   }
@@ -516,7 +528,10 @@
         <h3>도복 주짓수 신설</h3>
         <p class="class-news-time">월~금 저녁 8시</p>
         <p class="class-news-summary">도복 주짓수가 처음인 분도 짝과 함께 도복 깃과 소매를 잡는 법부터 배웁니다.</p>
-        <a class="btn ghost" href="https://m.place.naver.com/place/2098851532/feed?feedType=feed&amp;feedId=23431638&amp;scrollTo=feed" aria-label="도복 주짓수 네이버 플레이스 공지 보기">네이버 플레이스 공지 보기 <span aria-hidden="true">↗</span></a>
+        <div class="class-news-actions">
+          <a class="btn ghost" href="#timetable">수업 시간표 보기</a>
+          <a class="btn ghost" href="https://m.place.naver.com/place/2098851532/feed?feedType=feed&amp;feedId=23431638&amp;scrollTo=feed" aria-label="도복 주짓수 네이버 플레이스 공지 보기">네이버 플레이스 공지 보기 <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
       <article class="class-news-card">
         <h3>지환쌤 소그룹 웨이트</h3>
@@ -658,8 +673,21 @@
     <p class="section-sub">가입 강요 없이 궁금한 것만 편하게 물어보셔도 됩니다</p>
     <div class="apply-box apply-cta">
       <div class="apply-cta-icon">📍</div>
-      <h3>네이버 플레이스에서 바로 예약하기</h3>
-      <p>리뷰, 사진, 운영시간까지 한 번에 확인하고 바로 예약·문의하실 수 있습니다.</p>
+      <h3>첫 방문 안내</h3>
+      <dl class="first-visit">
+        <div>
+          <dt>체험비</dt>
+          <dd>30,000원 (예약금 10,000원 + 현장 결제 20,000원)<br>체험 당일 회원권을 등록하면 첫 수강료에서 전액 차감됩니다.</dd>
+        </div>
+        <div>
+          <dt>준비물</dt>
+          <dd>편한 운동복을 챙겨 주세요. 도복 주짓수 체험은 도복 준비를 미리 문의해 주세요.</dd>
+        </div>
+        <div>
+          <dt>방문 위치</dt>
+          <dd><span id="visitAddress"></span><br><a href="#directions">지도·주차 안내 보기</a></dd>
+        </div>
+      </dl>
       <a class="btn block" id="applyMainBtn" href="#apply" target="_blank" rel="noopener">네이버 플레이스에서 예약하기 →</a>
       <p class="apply-note">전화 상담을 원하시면 하단의 전화 버튼을 이용해 주십시오</p>
     </div>
@@ -952,6 +980,7 @@
     }).join("");
 
     var loc = c.contact;
+    document.getElementById("visitAddress").textContent = loc.address;
     document.getElementById("locationList").innerHTML =
       "<li><b>위치</b>"+esc(loc.address)+"</li>"+
       "<li><b>지하철</b>"+esc(loc.subway)+"</li>"+
