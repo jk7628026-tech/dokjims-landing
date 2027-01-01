@@ -266,7 +266,7 @@ const DOKJIMS_DEFAULTS = {
     }
   ],
   "footer": {
-    "note": "독짐스 MMA & FITNESS · 성남 수진역·모란역 인근"
+    "note": "독짐스 MMA&FITNESS · 성남 수진역·모란역 인근"
   },
   "timetable": {
     "title": "수업 시간표",
@@ -353,13 +353,12 @@ const DOKJIMS_DEFAULTS = {
           "킥복싱",
           "킥복싱",
           "킥복싱",
-          "수업 없음"
+          ""
         ]
       }
     ],
     "notes": [
       "오픈매트는 독짐스 회원만 이용할 수 있습니다.",
-      "금요일 21:00에는 정규 격투기 수업이 없습니다.",
       "주말에는 오픈매트와 격투기 정규수업이 없고, 가끔 특강으로 진행합니다."
     ],
     "glossary": [

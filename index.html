@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>독짐스 MMA & FITNESS | 성남 수진역·모란역 격투기·다이어트·PT</title>
-<meta name="description" content="프로 선수 출신 관장이 직접 가르치는 독짐스 MMA & FITNESS. MMA·주짓수·킥복싱·PT·다이어트, 가입비 없이 지금 1일 체험 신청하세요.">
+<title>독짐스 MMA&FITNESS | 성남 수진역·모란역 격투기·다이어트·PT</title>
+<meta name="description" content="프로 선수 출신 관장이 직접 가르치는 독짐스 MMA&FITNESS. MMA·주짓수·킥복싱·PT·다이어트, 가입비 없이 지금 1일 체험 신청하세요.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
   :root{
@@ -80,6 +80,13 @@
   .logo span{color:var(--accent);}
   .logo-icon{height:34px;width:auto;display:block;}
   header.nav .btn{padding:10px 18px;font-size:14px;}
+  .logo,header.nav .btn{white-space:nowrap;}
+  @media (max-width:430px){
+    header.nav .wrap{padding:12px 3vw;}
+    .logo{font-size:clamp(13px,4vw,17px);gap:1.2vw;}
+    .logo-icon{height:8vw;}
+    header.nav .btn{font-size:clamp(12px,3.5vw,14px);padding:10px 3vw;}
+  }
 
   /* Hero */
   .hero{
@@ -506,7 +513,7 @@
   <div class="wrap">
     <div class="logo">
       <img class="logo-icon" src="assets/icon.png" alt="">
-      독짐스<span>.</span>MMA&FIT
+      독짐스<span>.</span>MMA&amp;FITNESS
     </div>
     <a class="btn" href="#apply">1일 체험 신청</a>
   </div>
@@ -707,7 +714,7 @@
 
 <div class="sticky-cta" id="stickyCta"></div>
 
-<script src="data.js?v=20270101-coaches2"></script>
+<script src="data.js?v=20270101-fitness"></script>
 <script>
   function esc(s){
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -866,6 +873,7 @@
       } else {
         tds = days.map(function(_, i){
           var v = ((r.cells || [])[i] || "").trim();
+          if (!v && r.time === "21:00" && days[i] === "금") return '<td class="tt-empty"></td>';
           if (!v) return '<td class="tt-empty">—</td>';
           var cls = /^키즈/.test(v) ? "tt-kids" : (/오픈매트/.test(v) ? "tt-open" : "");
           return '<td'+(cls ? ' class="'+cls+'"' : "")+'>'+esc(v)+"</td>";
@@ -915,7 +923,7 @@
           zoomControl: true,
           scrollWheel: false
         });
-        new naver.maps.Marker({ position: center, map: map, title: "독짐스 MMA & FITNESS" });
+        new naver.maps.Marker({ position: center, map: map, title: "독짐스 MMA&FITNESS" });
         if (!failed) status.hidden = true;
       }catch(err){
         showMapFallback();
