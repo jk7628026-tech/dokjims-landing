@@ -354,6 +354,13 @@
     display:flex;align-items:center;justify-content:center;
     font-size:12px;color:var(--text-dim);text-align:center;
   }
+  #coaches{scroll-margin-top:64px;}
+  .coach-grid .card:last-child:nth-child(odd){grid-column:1/-1;}
+  .coach-grid .photo[style*="lee-youngcheol.jpg"]{background-size:340% auto;}
+  @media (max-width:540px){
+    .coach-grid .card{padding:18px;gap:14px;flex-wrap:wrap;}
+    .coach-grid .card > div:last-child{flex:1 1 180px;min-width:0;overflow-wrap:anywhere;}
+  }
   .coach-grid h3{font-size:18px;margin-bottom:4px;}
   .coach-grid .role{font-size:13px;color:var(--accent-dim);margin-bottom:14px;}
   .coach-grid .quote{font-size:14px;color:var(--text-dim);margin-top:14px;}
@@ -594,9 +601,9 @@
   </div>
 </section>
 
-<section class="alt">
+<section class="alt" id="coaches">
   <div class="wrap">
-    <h2 class="section-title">관장님 & 트레이너쌤</h2>
+    <h2 class="section-title">독짐스 코치진</h2>
     <p class="section-sub">직접 만나보시면 더 편하게 상담받으실 수 있습니다</p>
     <div class="coach-grid" id="coachGrid"></div>
   </div>
@@ -700,7 +707,7 @@
 
 <div class="sticky-cta" id="stickyCta"></div>
 
-<script src="data.js?v=20270101"></script>
+<script src="data.js?v=20270101-coaches"></script>
 <script>
   function esc(s){
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -960,7 +967,8 @@
           "</ul></div>";
       }
       var careerHtml = listSection("경력 및 자격사항", p.career);
-      return '<div class="card"><div class="photo"' + photoStyle + '>' + photoInner + '</div><div><h3>'+esc(p.name)+'</h3><div class="role">'+esc(p.role)+'</div>'+careerHtml+'<p class="quote">&quot;'+esc(p.quote)+'&quot;</p></div></div>';
+      var quote = p.quote ? '<p class="quote">&quot;'+esc(p.quote)+'&quot;</p>' : "";
+      return '<div class="card"><div class="photo"' + photoStyle + '>' + photoInner + '</div><div><h3>'+esc(p.name)+'</h3><div class="role">'+esc(p.role)+'</div>'+careerHtml+quote+'</div></div>';
     }).join("");
 
     document.getElementById("offerTitle").textContent = c.offer.title;

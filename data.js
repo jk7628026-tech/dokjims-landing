@@ -200,6 +200,21 @@ const DOKJIMS_DEFAULTS = {
         "USAPL Team Titan 1위",
         "대회 공식 기록: 스쿼트 275kg/ 벤치프레스 145kg/ 데드리프트 280kg (합계 700kg)"
       ]
+    },
+    {
+      "name": "이영철 코치",
+      "role": "주짓수 블랙벨트 · 프로 MMA 선수",
+      "photo": "assets/lee-youngcheol.jpg",
+      "photoPositionX": "64%",
+      "photoPositionY": "7%",
+      "career": [
+        "독짐스 도복 주짓수 그룹 수업 및 1:1 개인 지도",
+        "주짓수 대회 금메달 11개 · 은메달 6개 · 동메달 10개",
+        "ROAD FC 75 승리",
+        "전 최정규 종합격투기 주짓수·MMA 코치",
+        "전 F45 성수점 코치"
+      ],
+      "quote": ""
     }
   ],
   "offer": {
