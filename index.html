@@ -714,7 +714,7 @@
 
 <div class="sticky-cta" id="stickyCta"></div>
 
-<script src="data.js?v=20270101-fitness"></script>
+<script src="data.js?v=20270101-schedule-v6"></script>
 <script>
   function esc(s){
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -873,7 +873,7 @@
       } else {
         tds = days.map(function(_, i){
           var v = ((r.cells || [])[i] || "").trim();
-          if (!v && r.time === "21:00" && days[i] === "금") return '<td class="tt-empty"></td>';
+          if (!v && r.time.startsWith("21:00") && days[i] === "금") return '<td class="tt-empty"></td>';
           if (!v) return '<td class="tt-empty">—</td>';
           var cls = /^키즈/.test(v) ? "tt-kids" : (/오픈매트/.test(v) ? "tt-open" : "");
           return '<td'+(cls ? ' class="'+cls+'"' : "")+'>'+esc(v)+"</td>";
