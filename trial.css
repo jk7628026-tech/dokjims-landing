@@ -94,3 +94,16 @@ ul+.upcoming{margin-top:12px}
 .sticky-cta [data-book]{color:#07190d;background:#36db70;cursor:pointer;flex:1.5}
 .sticky-cta [data-book=pt]{background:#e6f9ec}
 @media(max-width:420px){.sticky-cta .btn{padding-inline:2px;font-size:clamp(11px,3.25vw,13px)}}
+#daily .classSummary{background:#202327;border:1px solid #393e42;border-radius:18px;padding:18px 21px;margin-bottom:12px}
+#daily .classSummary.active{background:linear-gradient(115deg,#153925,#17261e);border-color:#286944}
+#daily .classLabel{color:#89efaa;font-weight:750;font-size:14px}
+#daily .active .classLabel:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#43ea80;box-shadow:0 0 0 4px #43ea8024;margin:0 10px 1px 4px}
+.classHeading{display:flex;gap:4px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:5px 0}
+.nowTitle{font-size:clamp(22px,3vw,28px);line-height:1.35}
+.classHeading span{font-size:15px;color:#edf4ef;font-variant-numeric:tabular-nums}
+.nextLine{border-top:1px solid #ffffff24;margin-top:13px;padding-top:12px;font-size:14px;color:#eff5f1}
+.nextLine b{color:#99eeb3;margin-right:8px}
+#daily li.soon{background:transparent;box-shadow:none}
+#daily li.ongoing{background:#153522;box-shadow:inset 4px 0 #36db70}
+#daily .dayNote{margin:-5px 0 13px;color:#d7d7dc;font-size:15px}
+@media(max-width:480px){#daily .classSummary{padding:16px}.classHeading span{font-size:14px}}

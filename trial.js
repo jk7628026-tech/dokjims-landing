@@ -28,7 +28,7 @@ function dailySchedule(table, now) {
   const today=day(0);
   const next=today.rows.find(r=>r.status==='예정');
   if(next) next.status='다음 수업';
-  if(today.rows.every(r=>r.status==='종료')){
+  if(!next){
     for(let n=1;n<=35;n++){
       const later=day(n);
       if(later.rows.length){today.next={date:later.date,...later.rows[0]};break;}
@@ -56,9 +56,20 @@ function initTrials(c){
     if(last===key)return;
     last=key;
     const rows=d.rows.map(r=>'<li class="'+({'종료':'done','수업 중':'ongoing','다음 수업':'soon'}[r.status]||'')+'"><time>'+esc(r.start)+'<small> – '+esc(r.end||'')+'</small></time><b>'+esc(r.title)+'</b><span>'+r.status+'</span></li>').join('');
-    const msg=d.closed?'오늘은 휴무예요.':!rows?'오늘은 정규 그룹수업이 없어요.':'오늘 정규 수업이 끝났어요.';
-    panel.innerHTML='<div class="dateLine">'+d.date+'</div>'+(rows?'<ul>'+rows+'</ul>':'')+
-      (d.next||!rows?'<div class="upcoming"><div><p>'+msg+'</p>'+(d.next?'<b>다음 수업</b> '+d.next.date+' '+esc(d.next.start)+' · '+esc(d.next.title):'')+'</div></div>':'');
+    const current=d.rows.find(r=>r.status==='수업 중');
+    const upcoming=d.rows.find(r=>r.status==='다음 수업') || d.next;
+    const lead=current || upcoming;
+    const period=r=>esc(r.start)+(r.end?' – '+esc(r.end):'');
+    const date=r=>r.date?esc(r.date)+' ':'';
+    const note=d.closed?'오늘은 휴무예요.':!rows?'오늘은 정규 그룹수업이 없어요.':
+      !current && d.next?'오늘 정규 수업이 끝났어요.':'';
+    const summary=lead?'<div class="classSummary'+(current?' active':'')+'">'+
+      '<div class="classLabel">'+(current?'지금 수업 중':'다음 수업')+'</div>'+
+      '<div class="classHeading"><strong class="nowTitle">'+esc(lead.title)+'</strong><span>'+date(lead)+period(lead)+'</span></div>'+
+      (current && upcoming?'<div class="nextLine"><b>다음 수업</b> '+date(upcoming)+esc(upcoming.start)+' · '+esc(upcoming.title)+'</div>':'')+
+      '</div>':'';
+    panel.innerHTML='<div class="dateLine">'+d.date+'</div>'+
+      (note?'<p class="dayNote">'+note+'</p>':'')+summary+(rows?'<ul>'+rows+'</ul>':'');
   }
   refresh();setInterval(refresh,15000);
   document.addEventListener('visibilitychange',refresh);
