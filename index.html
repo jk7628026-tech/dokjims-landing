@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>독짐스 MMA&FITNESS | 성남 수진역·모란역 격투기·다이어트·PT</title>
-<meta name="description" content="프로 선수 출신 관장이 직접 가르치는 독짐스 MMA&FITNESS. MMA·주짓수·킥복싱·PT·다이어트, 가입비 없이 지금 1일 체험 신청하세요.">
+<meta name="description" content="몸을 만들고, 나를 지키다. 수진역 독짐스 MMA&FITNESS의 격투기, 키즈 클래스와 체형평가 1:1 PT를 만나보세요.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
   :root{
@@ -506,6 +506,7 @@
     header.nav .nav-links{display:none;}
   }
 </style>
+<link rel="stylesheet" href="trial.css">
 </head>
 <body>
 
@@ -515,7 +516,7 @@
       <img class="logo-icon" src="assets/icon.png" alt="">
       독짐스<span>.</span>MMA&amp;FITNESS
     </div>
-    <a class="btn" href="#apply">1일 체험 신청</a>
+    <a class="btn" href="#trial">체험 안내</a>
   </div>
 </header>
 
@@ -524,16 +525,61 @@
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-slides" id="heroSlides"></div>
-    <div class="cta-row">
-      <a class="btn" href="#apply">1일 체험 신청하기</a>
-      <a class="btn ghost" href="#programs">프로그램 둘러보기</a>
-      <a class="btn ghost" href="#january-classes">1월 신규 수업 보기</a>
-    </div>
+    <div class="cta-row"><a class="btn" data-book="fight">격투기 체험 예약</a><a class="btn ghost" data-book="pt">1:1 PT 체험 예약</a></div>
+    <div class="quick"><a href="#today">오늘의 수업 ↓</a><a href="#trial">첫 체험 과정 ↓</a></div>
     <div class="trust-row" id="trustRow"></div>
     <div class="hero-dots" id="heroDots" role="tablist" aria-label="배너 슬라이드"></div>
   </div>
 </section>
 
+<section id="today">
+ <div class="wrap">
+  <div class="dayTop"><h2>오늘의 수업</h2><a href="#timetable">전체 시간표 ↗</a></div>
+  <div id="daily" aria-live="polite"></div>
+  <p class="fine">격투기 그룹수업 기준입니다. 휴일과 특강 일정은 <a href="https://m.place.naver.com/place/2098851532/feed" target="_blank" rel="noopener">네이버 소식</a>을 확인해 주세요.</p>
+ </div>
+</section>
+<section id="trial">
+ <div class="wrap">
+  <h2>독짐스가 처음이라면</h2>
+  <div class="choice" role="group" aria-label="체험 과정 선택">
+   <button type="button" aria-controls="fight" aria-pressed="true">격투기 체험</button>
+   <button type="button" aria-controls="pt" aria-pressed="false">1:1 PT 체험</button>
+  </div>
+  <article id="fight" class="path">
+   <div class="overview"><div class="scene"></div>
+    <div class="price"><small>킥복싱 · 주짓수 · MMA</small><strong>그룹수업 1회 체험</strong>
+    <p>원하는 종목을 골라 실제 수업에 참여해 보세요.</p></div>
+   </div>
+   <div class="journey">
+    <ol>
+     <li><b>시간표에서 종목 고르기</b>원하는 수업의 요일과 시간을 확인하고 네이버에서 같은 시간으로 예약해 주세요.</li>
+     <li><b>수업 10분 전 도착</b>편한 운동복을 준비해 주세요. 도복 주짓수는 방문 전에 도복 대여 여부를 문의해 주세요.</li>
+     <li><b>그룹수업 참여</b>코치의 안내에 따라 맨발로 몸을 풀고 수업 동작을 연습해요.</li>
+    </ol>
+    <p class="fee">체험비 3만 원 · 당일 등록 시 전액 차감</p>
+    <a class="btn block" data-book="fight">격투기 체험 예약하기 ↗</a>
+    <p class="under">네이버 예약금 1만 원 · 현장 결제 2만 원</p>
+   </div>
+  </article>
+  <article id="pt" class="path" hidden>
+   <div class="overview"><div class="scene"></div>
+    <div class="price"><small>체형평가 · 1:1 PT</small><strong>내 몸에 맞는 운동 찾기</strong>
+    <p>실내 운동화만 챙겨 오세요. 운동복과 수건은 독짐스에서 준비해 드려요.</p></div>
+   </div>
+   <div class="journey">
+    <ol>
+     <li><b>운동 목표 상담</b>운동 경험과 목표, 평소 어려웠던 동작을 이야기해요.</li>
+     <li><b>자세와 움직임 확인</b>기본 동작을 해보면서 코치와 자세를 살펴봐요.</li>
+     <li><b>맞춤 웨이트 트레이닝</b>내 수준에 맞는 무게로 동작을 직접 연습해요.</li>
+     <li><b>다음 운동 계획</b>혼자 운동할 때 신경 쓸 점과 연습 순서를 정리해요.</li>
+    </ol>
+    <a class="btn block" data-book="pt">1:1 PT 첫 체험 예약하기 ↗</a>
+    <p class="under">첫 방문 고객 1인 1회 · 체험비는 네이버 예약에서 확인해 주세요.</p>
+   </div>
+  </article>
+ </div>
+</section>
 <section id="january-classes" aria-labelledby="january-classes-title">
   <div class="wrap">
     <h2 class="section-title" id="january-classes-title">2027년 1월 신규 수업</h2>
@@ -549,7 +595,7 @@
       </article>
       <article class="class-news-card">
         <h3>지환쌤 소그룹 웨이트</h3>
-        <p class="class-news-time">화·금 저녁 9시 · 한 반 3~5명</p>
+        <p class="class-news-time">화·목 저녁 9시 · 한 반 3~5명</p>
         <p class="class-news-summary">지환쌤과 함께 스쿼트·벤치프레스·데드리프트를 기본 자세부터 배웁니다.</p>
         <a class="btn ghost" href="https://m.place.naver.com/place/2098851532/feed?feedType=feed&amp;feedId=23383721&amp;scrollTo=feed" aria-label="그룹 웨이트 네이버 플레이스 공지 보기">네이버 플레이스 공지 보기 <span aria-hidden="true">↗</span></a>
       </article>
@@ -562,14 +608,6 @@
     <h2 class="section-title">이런 고민, 충분히 이해합니다</h2>
     <p class="section-sub">망설이는 이유는 대부분 비슷합니다. 독짐스는 그 부분부터 채워드립니다.</p>
     <div class="grid" id="empathyGrid"></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2 class="section-title">당신은 어느 쪽이십니까?</h2>
-    <p class="section-sub">목적에 따라 시작 방법이 조금씩 달라집니다. 편한 쪽으로 먼저 상담받아 보십시오.</p>
-    <div class="split" id="splitGrid"></div>
   </div>
 </section>
 
@@ -641,7 +679,7 @@
   <div class="offer">
     <h2 id="offerTitle"></h2>
     <p id="offerDesc"></p>
-    <a class="btn" href="#apply">지금 무료 상담 신청</a>
+    <a class="btn" href="#trial">첫 체험 과정</a>
   </div>
 </section>
 
@@ -683,27 +721,24 @@
 
 <section class="apply" id="apply">
   <div class="wrap">
-    <h2 class="section-title">지금, 편하게 상담받아 보십시오</h2>
-    <p class="section-sub">가입 강요 없이 궁금한 것만 편하게 물어보셔도 됩니다</p>
+    <h2 class="section-title">방문 전 확인해 주세요</h2>
+    <p class="section-sub">수진역 2번 출구에서 315m, 초장집이 있는 건물 5층입니다.</p>
     <div class="apply-box apply-cta">
       <div class="apply-cta-icon">📍</div>
       <h3>첫 방문 안내</h3>
       <dl class="first-visit">
         <div>
-          <dt>체험비</dt>
-          <dd>30,000원 (예약금 10,000원 + 현장 결제 20,000원)<br>체험 당일 회원권을 등록하면 첫 수강료에서 전액 차감됩니다.</dd>
-        </div>
-        <div>
           <dt>준비물</dt>
-          <dd>편한 운동복을 챙겨 주세요. 도복 주짓수 체험은 도복 준비를 미리 문의해 주세요.</dd>
+          <dd>PT 체험은 실내 운동화를 챙겨 주세요. 도복 주짓수는 도복 준비를 미리 문의해 주세요.</dd>
         </div>
         <div>
           <dt>방문 위치</dt>
           <dd><span id="visitAddress"></span><br><a href="#directions">지도·주차 안내 보기</a></dd>
         </div>
       </dl>
-      <a class="btn block" id="applyMainBtn" href="#apply" target="_blank" rel="noopener">네이버 플레이스에서 예약하기 →</a>
-      <p class="apply-note">전화 상담을 원하시면 하단의 전화 버튼을 이용해 주십시오</p>
+      <div class="cta-row"><a class="btn" data-book="fight">격투기 체험 예약</a><a class="btn ghost" data-book="pt">1:1 PT 체험 예약</a></div>
+      <p class="apply-note">운동 체험 없이 상담만 원하시나요?</p>
+      <div class="consultLinks"><a data-book="consult">방문 상담 ↗</a><a data-book="private">격투기 개인레슨 상담 ↗</a></div>
     </div>
   </div>
 </section>
@@ -714,7 +749,8 @@
 
 <div class="sticky-cta" id="stickyCta"></div>
 
-<script src="data.js?v=20270101-photo"></script>
+<script src="data.js?v=20270102-trials"></script>
+<script src="trial.js"></script>
 <script>
   function esc(s){
     return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -947,11 +983,6 @@
       return '<div class="card"><div class="q">&quot;'+esc(item.q)+'&quot;</div><div class="a">'+esc(item.a)+"</div></div>";
     }).join("");
 
-    var s = c.split;
-    document.getElementById("splitGrid").innerHTML =
-      '<div class="card"><span class="tag">'+esc(s.left.tag)+'</span><h3>'+esc(s.left.title)+'</h3><p>'+esc(s.left.desc)+'</p><a class="btn ghost block" href="#apply">'+esc(s.left.cta)+'</a></div>' +
-      '<div class="card"><span class="tag">'+esc(s.right.tag)+'</span><h3>'+esc(s.right.title)+'</h3><p>'+esc(s.right.desc)+'</p><a class="btn ghost block" href="#apply">'+esc(s.right.cta)+'</a></div>';
-
     document.getElementById("uspGrid").innerHTML = c.usp.map(function(item, i){
       return '<div class="card"><div class="num">'+(i+1)+'</div><h3>'+esc(item.title)+'</h3><p>'+esc(item.desc)+"</p></div>";
     }).join("");
@@ -1015,25 +1046,16 @@
     renderNews(DOKJIMS_DEFAULTS.news);
     renderReviews(c.reviews);
 
-    initNaverMap(c);
+    initNaverMap(location.protocol === "file:" || location.hostname === "127.0.0.1" ? {...c, contact:{...c.contact,mapClientId:""}} : c);
 
     var telHref = "tel:" + c.contact.phone.replace(/[^0-9+]/g, "");
     var stickyButtons = '<a class="btn ghost" href="'+telHref+'">📞 전화</a>';
     if (c.contact.kakaoUrl) {
       stickyButtons += '<a class="btn ghost" href="'+esc(c.contact.kakaoUrl)+'" target="_blank" rel="noopener">💬 카톡</a>';
     }
-    stickyButtons += '<a class="btn" href="#apply">1일 체험 신청</a>';
+    stickyButtons += '<a class="btn" data-book="fight">격투기 체험</a><a class="btn" data-book="pt">PT 체험</a>';
     document.getElementById("stickyCta").innerHTML = stickyButtons;
-
-    // 모든 "#apply" CTA를 네이버 플레이스 링크로 연결 (설정 안 됐으면 폼 섹션으로 스크롤)
-    var placeUrl = c.contact.naverPlaceUrl;
-    document.querySelectorAll('a[href="#apply"]').forEach(function(a){
-      if (placeUrl) {
-        a.href = placeUrl;
-        a.target = "_blank";
-        a.rel = "noopener";
-      }
-    });
+    initTrials(c);
   })();
 </script>
 
